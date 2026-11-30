@@ -1,3 +1,6 @@
+import numpy as np
+import heapq
+
 class Robot:
     def __init__(self, x, y, id):
         self.x = x
@@ -92,3 +95,21 @@ class Robot:
 
     def notify_scheduler(self):
         self.task.status = "Complete"
+
+    def heuristic(self, goal):
+        a = np.array([self.x, self.y])
+        b = np.array([goal[0], goal[1]])
+        return np.sum(np.abs(a - b))
+
+    def a_star(self, goal, grid, task):
+        # Get start and end coordinates
+        start = (self.x, self.y)
+        # End = package coords if !hasPackage, else package_end
+        if not(self.hasPackage):
+            end = task.package_start
+        else:
+            end = task.package_endwwdwawddwadaw
+
+        # Instantiate parent map, g-score mapping, and closed set
+        parents = {}
+        pass
