@@ -14,7 +14,7 @@ My interests include robotics software, autonomous systems, embedded development
 | **Grid-Based Robot Path Planner** | C++ | **Complete** | Graph search, BFS, A*, occupancy grids |
 | **LiDAR Obstacle Detector** | Python | **Complete** | 2D LiDAR processing, coordinate transforms, obstacle clustering |
 | **Differential-Drive Robot Simulator** | C++ | **Complete** | Robot kinematics, numerical simulation, trajectory logging |
-| **Warehouse Robot Task Scheduler** | Python | Planned | Task assignment, state machines, discrete simulation | 
+| **Warehouse Robot Task Scheduler** | Python, NumPy | **Complete** | Priority-based fleet scheduling, A* navigation, discrete-time simulation, failure recovery, utilization reporting |
 
 ### Duplicate File Finder — Python
 
@@ -45,6 +45,14 @@ A C++ application that models and simulates the motion of a **differential-drive
 **Design considerations:** A reusable `Robot` class encapsulates the robot's physical parameters, pose, wheel velocities, and kinematic calculations, while the standalone application manages simulation timing, scheduled commands, and trajectory visualization. A separate **Cyberbotics Webots** C++ controller integrates the existing model with a simulated e-puck robot, converting linear wheel velocities into angular motor commands and using Webots' simulation clock to synchronize motion. The implementation separates ideal mathematical motion prediction from physics-based simulation without requiring modifications to the underlying kinematic model.
 
 **Demonstrates:** C++ object-oriented programming, differential-drive kinematics, coordinate transformations, forward Euler integration, discrete-time simulation, scheduled control inputs, trajectory visualization, CMake dependency management, and Webots controller integration.
+
+### Warehouse Robot Task Scheduler — Python
+
+A Python simulation of a small autonomous mobile robot fleet performing **package pickup-and-delivery tasks** in predefined two-dimensional warehouse grids. The program generates prioritized jobs, assigns them to the closest available robot using Manhattan distance, and plans obstacle-aware routes using **A\*** search. Robots follow reconstructed movement commands, pick up and deliver packages, and progress independently under a shared simulated clock. The program reports completed tasks, average task completion time, and individual and fleet utilization.
+
+**Design considerations:** The `Scheduler` coordinates priority-queue management, robot assignment, discrete-time execution, and task lifecycle state, while `Robot`, `Task`, and `Package` objects encapsulate the corresponding entities. A* uses a Manhattan-distance heuristic and reconstructs movement commands from parent relationships, stopping adjacent to occupied pickup and delivery cells. Robot degradation depends on package size and handling activity; failed robots become unavailable, and interrupted tasks are preserved for recovery or reassignment. Scheduling ties are handled deterministically, and repeatable random seeds support validation. The simulation intentionally omits multi-robot collision avoidance and detailed motion dynamics to focus on fleet coordination.
+
+**Demonstrates:** Python object-oriented design, priority queues, greedy resource allocation, A* pathfinding, finite-state task execution, discrete-time simulation, failure handling and recovery, operational metrics, and automated testing.
 
 ## Additional engineering work
 
