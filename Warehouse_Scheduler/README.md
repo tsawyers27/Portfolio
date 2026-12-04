@@ -1,6 +1,6 @@
 # Warehouse Robot Task Scheduler
 
-A small deterministic (seeded) Python time-stepped simulation of autonomous mobile robots performing pickup-and-delivery jobs. Based on the original user-provided class structure and A* planner.
+A small deterministic (seeded) Python time-stepped simulation of autonomous mobile robots performing pickup-and-delivery jobs. 
 
 ## Run
 
